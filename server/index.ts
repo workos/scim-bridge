@@ -243,11 +243,10 @@ async function mountBridge(): Promise<void> {
 }
 
 if (config.role === "native-app") {
-  // Standing in for the customer's own application: the native worker owns
-  // every route (its SCIM server at /scim/v2, the DSync listener at
-  // /webhooks/dsync, /healthz, and its status page at /). No proxy, no panel,
-  // no simulators — so PANEL_AUTH_* has nothing to guard here either.
+  // The stand-in serves SCIM, webhooks, and health, but no proxy or panel.
+  // The native worker's status page is only for the bundled demo.
   console.log("APP_ROLE=native-app: serving the native app at the root, no proxy or panel");
+  app.get("/", (c) => c.text("Not Found", 404));
   app.all("*", (c) => nativeWorker.fetch(c.req.raw, env, ctx));
 } else {
   await mountBridge();

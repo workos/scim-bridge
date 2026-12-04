@@ -529,10 +529,10 @@ up is a last resort — do it only with those side effects understood.
 
 For an end-to-end rehearsal against real WorkOS you need something on the other
 side of the proxy. `APP_ROLE=native-app` deploys this same image a second time as
-that app: the bundled native worker serves every route at the root — SCIM at
-`/scim/v2`, the DSync listener at `/webhooks/dsync`, `/healthz`, and its live
-state at `/` — with no proxy, no panel, and no simulators (so `PANEL_AUTH_*` and
-`DEMO_MODE` do nothing here). Give it its own `DATABASE_PATH` volume.
+that app: the bundled native worker serves SCIM at `/scim/v2`, the DSync listener
+at `/webhooks/dsync`, and `/healthz`. The root (`/`) returns 404; there is no
+proxy, panel, or simulator (so `PANEL_AUTH_*` and `DEMO_MODE` do nothing here).
+Give it its own `DATABASE_PATH` volume.
 
 ```bash
 APP_ROLE=native-app
