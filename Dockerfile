@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build stage -------------------------------------------------------------
-FROM node:26.13.1-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1 AS builder
+FROM node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS builder
 WORKDIR /app
 
 # Toolchain for better-sqlite3's native addon (used only if no prebuilt binary
@@ -48,7 +48,7 @@ COPY . .
 RUN --network=none npm_config_nodedir=/usr/local npm rebuild && npm run build && npm prune --omit=dev
 
 # ---- runtime stage -----------------------------------------------------------
-FROM node:26.13.1-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1 AS runtime
+FROM node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS runtime
 ENV NODE_ENV=production \
     PORT=8080 \
     DATABASE_PATH=/data/scim-bridge.db
