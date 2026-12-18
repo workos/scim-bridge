@@ -13,6 +13,27 @@ Container images for each version:
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-12-18
+
+### Security
+
+- Update the container runtime to Node.js 26.15.1, which fixes
+  [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability),
+  a critical V8 `JSON.parse()` use-after-free vulnerability.
+
+### Upgrading
+
+- Replace running bridge and native-app containers with
+  `ghcr.io/workos/scim-bridge:0.4.6` or the immutable digest in this release.
+  Preserve the existing database storage and configuration. This release adds no
+  application or database schema changes since 0.4.5.
+  For SQLite on a Cloudflare container's local disk, follow the
+  [storage guidance](deploy/cloudflare/README.md#read-this-before-you-deploy-the-containers-disk-does-not-survive-a-restart)
+  before replacing the container.
+- If you run the application outside the supplied container, use Node.js
+  22.23.5, 24.22.3, 26.15.1, or a later supported patch release. Node.js 22 and
+  24 are not affected by this CVE.
+
 ## [0.4.5] - 2026-11-11
 
 ### Security
@@ -304,7 +325,8 @@ hardens the control panel — a minor bump on several fronts.
 - First release: the SCIM migration proxy (passthrough → dual-write → backfill →
   cut over, reversible until commit), the control panel, and a Docker image.
 
-[unreleased]: https://github.com/workos/scim-bridge/compare/v0.4.5...HEAD
+[unreleased]: https://github.com/workos/scim-bridge/compare/v0.4.6...HEAD
+[0.4.6]: https://github.com/workos/scim-bridge/compare/v0.4.5...v0.4.6
 [0.4.5]: https://github.com/workos/scim-bridge/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/workos/scim-bridge/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/workos/scim-bridge/compare/v0.4.2...v0.4.3
